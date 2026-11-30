@@ -1,12 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/shared/components/icons";
 import { matikanPush } from "@/shared/lib/web-push";
 
 export function LogoutButton() {
-  const router = useRouter();
   const [pending, setPending] = useState(false);
   const [galat, setGalat] = useState("");
 
@@ -19,8 +17,8 @@ export function LogoutButton() {
       return;
     }
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => null);
-    router.replace("/login");
-    router.refresh();
+    // Navigasi penuh agar cache router dan state halaman terautentikasi ikut bersih.
+    window.location.replace("/login");
   }
 
   return (

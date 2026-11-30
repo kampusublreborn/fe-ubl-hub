@@ -42,7 +42,11 @@ export async function matikanPush() {
     const endpoint = sub.endpoint;
     if (!await sub.unsubscribe()) throw new Error("Notifikasi perangkat belum berhasil dinonaktifkan. Coba lagi.");
     // Browser sudah berhenti berlangganan; server akan membersihkan endpoint mati lewat 410.
-    await panggilApi("notifikasi", "POST", "push/unsubscribe", { endpoint }).catch(() => null);
+    // Tidak ditunggu lama: logout tidak boleh macet karena backend lambat.
+    await Promise.race([
+      panggilApi("notifikasi", "POST", "push/unsubscribe", { endpoint }).catch(() => null),
+      new Promise((r) => setTimeout(r, 3000)),
+    ]);
   }
   const notifications = await registration?.getNotifications();
   notifications?.forEach((n) => n.close());
