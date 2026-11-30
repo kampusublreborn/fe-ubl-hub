@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { COOKIE_NAME, decodeToken, isAdmin, isExpired } from "@/features/auth";
 import { adminRoute } from "@/features/admin";
+import { asalSama } from "@/features/hub-api/proxy";
 
 async function forward(
   request: Request,
@@ -29,10 +30,7 @@ async function forward(
   const upstream = adminRoute(request.method, route, user.role);
   if (!upstream)
     return Response.json({ message: "Tidak ditemukan" }, { status: 404 });
-  if (
-    request.method === "POST" &&
-    request.headers.get("origin") !== new URL(request.url).origin
-  ) {
+  if (request.method === "POST" && !asalSama(request)) {
     return Response.json(
       { message: "Asal permintaan tidak diizinkan." },
       { status: 403 },

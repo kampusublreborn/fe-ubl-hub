@@ -4,6 +4,24 @@ import { COOKIE_NAME } from "@/features/auth";
 type Aturan = Partial<Record<string, RegExp>>;
 
 /**
+ * Di balik reverse proxy, `request.url` berisi alamat internal (mis. localhost:3000), sehingga
+ * dibandingkan dengan host yang dilihat browser (X-Forwarded-Host / Host).
+ */
+export function asalSama(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  let host: string;
+  try {
+    host = new URL(origin).host;
+  } catch {
+    return false;
+  }
+  const h = request.headers;
+  const diterima = (h.get("x-forwarded-host") ?? h.get("host") ?? new URL(request.url).host).split(",")[0].trim();
+  return host === diterima;
+}
+
+/**
  * Perantara ke API ubl-hub. Token ada di cookie HttpOnly, jadi browser tidak bisa memanggil API langsung.
  * Hanya metode dan path yang cocok dengan `boleh` yang diteruskan. Permintaan yang mengubah data wajib
  * berasal dari asal yang sama.
@@ -21,7 +39,7 @@ export async function teruskanKeApi(
   if (!opsi.boleh[metode]?.test(rute)) {
     return Response.json({ message: "Tidak ditemukan" }, { status: 404 });
   }
-  if (metode !== "GET" && request.headers.get("origin") !== new URL(request.url).origin) {
+  if (metode !== "GET" && !asalSama(request)) {
     return Response.json({ message: "Asal permintaan tidak diizinkan." }, { status: 403 });
   }
 
