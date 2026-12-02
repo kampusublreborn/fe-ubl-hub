@@ -433,7 +433,7 @@ export function ProfilCard({ p }: { p: ProfilPublik }) {
           </div>
 
           <p className="relative text-sm text-white/70">
-            Profil ini dibuka dari kartu alumni resmi UBL Hub.
+            Profil ini dibuka dari kartu alumni resmi UBL ONE.
           </p>
         </aside>
 

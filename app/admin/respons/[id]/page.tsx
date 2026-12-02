@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { AdminRespons } from "@/features/admin";
 
-export const metadata = { title: "Tinjau Respons | UBL Hub" };
+export const metadata = { title: "Tinjau Respons | UBL ONE" };
 async function Detail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) notFound();

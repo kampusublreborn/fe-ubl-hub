@@ -110,7 +110,7 @@ export function WelcomeSteps({ nama }: { nama: string }) {
           className="h-14 w-auto"
         />
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#1B7F76]">
-          UBL Hub
+          UBL One
         </p>
       </div>
 
@@ -151,22 +151,37 @@ export function WelcomeSteps({ nama }: { nama: string }) {
         >
           {step.title(nama)}
         </h1>
-        <p className="mt-4 text-pretty text-base leading-relaxed text-[#5B6784]">
-          {step.body}
-        </p>
+        {step.tagline && (
+          <p className="mt-2 text-balance text-sm font-semibold italic text-[#1B7F76]">
+            {step.tagline}
+          </p>
+        )}
+        {step.body && (
+          <p className="mt-4 text-pretty text-base leading-relaxed text-[#5B6784]">
+            {step.body}
+          </p>
+        )}
         {step.points && (
-          <ul className="mt-5 w-full space-y-3 text-left text-[0.95rem] leading-snug text-[#0F1B3D]">
+          <ul className="mt-5 w-full space-y-3.5 text-left text-[0.95rem] leading-snug text-[#0F1B3D]">
             {step.points.map((p, i) => (
               <li
-                key={p}
+                key={p.title}
                 className="welcome-item flex gap-3"
                 style={{ animationDelay: `${120 + i * 60}ms` }}
               >
                 <CheckIcon />
-                <span>{p}</span>
+                <span>
+                  <strong className="block font-semibold">{p.title}</strong>
+                  <span className="text-sm text-[#5B6784]">{p.body}</span>
+                </span>
               </li>
             ))}
           </ul>
+        )}
+        {step.closing && (
+          <p className="mt-5 text-balance text-base font-bold text-[#071952]">
+            {step.closing}
+          </p>
         )}
       </div>
 

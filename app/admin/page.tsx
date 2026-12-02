@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { currentUser, displayName } from "@/features/auth";
 import { AdminDashboard } from "@/features/admin";
 
-export const metadata: Metadata = { title: "Dashboard Admin | UBL Hub" };
+export const metadata: Metadata = { title: "Dashboard Admin | UBL ONE" };
 async function Content() {
   const user = await currentUser();
   return (

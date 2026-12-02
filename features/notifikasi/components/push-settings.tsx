@@ -41,8 +41,8 @@ export function PushSettings() {
   }
   return <section className="rounded-2xl border border-hub-line bg-white p-5">
     <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-semibold text-hub-ink">Notifikasi di perangkat ini</h2><span className="rounded-full bg-hub-canvas px-3 py-1 text-xs font-medium text-hub-navy">{aktif ? "Aktif" : "Belum aktif"}</span></div>
-    <p className="mt-2 text-sm leading-relaxed text-hub-muted">Terima pemberitahuan revisi tracer dan balasan komentar meskipun UBL Hub sedang tidak dibuka.</p>
-    <details className="mt-3 text-sm text-hub-muted"><summary className={`w-fit cursor-pointer rounded-lg py-2 font-medium text-hub-navy ${focusRing}`}>Menggunakan iPhone atau iPad?</summary><p className="mt-1 leading-relaxed">Di iPhone atau iPad, tambahkan UBL Hub ke Layar Utama melalui menu Bagikan, lalu buka dari ikon tersebut untuk mengaktifkan notifikasi.</p></details>
+    <p className="mt-2 text-sm leading-relaxed text-hub-muted">Terima pemberitahuan revisi tracer dan balasan komentar meskipun UBL ONE sedang tidak dibuka.</p>
+    <details className="mt-3 text-sm text-hub-muted"><summary className={`w-fit cursor-pointer rounded-lg py-2 font-medium text-hub-navy ${focusRing}`}>Menggunakan iPhone atau iPad?</summary><p className="mt-1 leading-relaxed">Di iPhone atau iPad, tambahkan UBL ONE ke Layar Utama melalui menu Bagikan, lalu buka dari ikon tersebut untuk mengaktifkan notifikasi.</p></details>
     {didukung === false && <p className="mt-3 text-sm">Browser ini belum mendukung push, atau koneksi belum memakai HTTPS. Riwayat notifikasi tetap tersedia di bawah.</p>}
     {config && !config.aktif && <p className="mt-3 text-sm">Notifikasi perangkat belum tersedia. Silakan coba lagi nanti.</p>}
     <button type="button" onClick={ubah} disabled={sibuk || !didukung || !config?.aktif || (!aktif && !config?.publicKey)}

@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { currentUser } from "@/features/auth";
 import { AdminPeriode } from "@/features/admin";
 
-export const metadata = { title: "Periode Tracer | UBL Hub" };
+export const metadata = { title: "Periode Tracer | UBL ONE" };
 async function Content() {
   const user = await currentUser();
   if (user.role !== "admin-biro-bpkha") redirect("/admin");

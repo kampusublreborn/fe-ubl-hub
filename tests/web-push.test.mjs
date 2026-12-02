@@ -23,7 +23,7 @@ test("push menampilkan pesan generik ketika payload rusak dan menolak ID yang ti
   let done;
   handlers.push({ data: { json: () => { throw new Error("invalid JSON"); } }, waitUntil: (p) => { done = p; } });
   await done;
-  assert.equal(shown[0][0], "UBL Hub");
+  assert.equal(shown[0][0], "UBL ONE");
   assert.equal(shown[0][1].data.id, null);
   handlers.push({ data: { json: () => ({ id: "https://evil.example", judul: "Baru" }) }, waitUntil: (p) => { done = p; } });
   await done;

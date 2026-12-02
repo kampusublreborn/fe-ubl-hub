@@ -60,10 +60,10 @@ export function displayName(user: HubUser): string {
  */
 export function rejectReason(user: HubUser): string | null {
   if (user.role === "mahasiswa" && user.mahasiswa?.status !== "LULUS") {
-    return "Akun ini belum berstatus lulus. UBL Hub hanya untuk alumni.";
+    return "Akun ini belum berstatus lulus. UBL ONE hanya untuk alumni.";
   }
   if (user.role !== "mahasiswa" && !isAdmin(user)) {
-    return "Role akun ini belum memiliki akses ke UBL Hub.";
+    return "Role akun ini belum memiliki akses ke UBL ONE.";
   }
   return null;
 }

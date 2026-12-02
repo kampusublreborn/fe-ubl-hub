@@ -13,10 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "UBL Hub",
+  title: "UBL ONE",
   description: "Aplikasi alumni Universitas Bandar Lampung",
-  appleWebApp: { capable: true, title: "UBL Hub", statusBarStyle: "default" },
-  icons: { apple: "/icon-192.png" },
+  appleWebApp: { capable: true, title: "UBL ONE", statusBarStyle: "default" },
+  icons: { icon: [{ url: "/ubl-one-icon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192" }], apple: "/icon-192.png" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

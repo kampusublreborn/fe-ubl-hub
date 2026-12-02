@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { ProfilCard, getProfilPublik } from "@/features/alumni-profile";
 
 export const metadata: Metadata = {
-  title: "Profil Alumni | UBL Hub",
+  title: "Profil Alumni | UBL ONE",
   // Halaman ini tidak untuk diindeks mesin pencari.
   robots: { index: false, follow: false },
 };

@@ -2,9 +2,9 @@
 self.addEventListener("push", (event) => {
   let data;
   try { data = event.data?.json(); } catch { data = null; }
-  event.waitUntil(self.registration.showNotification(data?.judul || "UBL Hub", {
-    body: data?.pesan || "Ada pemberitahuan baru. Buka UBL Hub.",
-    icon: "/ubl-logo.png",
+  event.waitUntil(self.registration.showNotification(data?.judul || "UBL ONE", {
+    body: data?.pesan || "Ada pemberitahuan baru. Buka UBL ONE.",
+    icon: "/icon-192.png",
     tag: data?.id ? `ubl-hub-${data.id}` : "ubl-hub",
     data: { id: Number.isSafeInteger(data?.id) && data.id > 0 ? data.id : null },
   }));

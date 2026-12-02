@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { currentUser } from "@/features/auth";
 import { AdminLogbook } from "@/features/admin";
 
-export const metadata = { title: "Pantauan Komunitas | UBL Hub" };
+export const metadata = { title: "Pantauan Komunitas | UBL ONE" };
 
 async function Content({ searchParams }: { searchParams: Promise<{ dilaporkan?: string }> }) {
   const user = await currentUser();

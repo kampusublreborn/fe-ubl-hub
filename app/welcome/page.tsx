@@ -6,7 +6,7 @@ import { WelcomeSteps } from "@/features/welcome";
 import { LeftArt, RightArt } from "@/shared/components/auth-art";
 
 export const metadata: Metadata = {
-  title: "Selamat Datang | UBL Hub",
+  title: "Selamat Datang | UBL ONE",
 };
 
 export default function WelcomePage() {

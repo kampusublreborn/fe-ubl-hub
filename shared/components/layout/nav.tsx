@@ -25,9 +25,9 @@ export function Sidebar({ active = "/" }: { active?: string }) {
   return (
     <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-hub-line bg-white lg:flex">
       <div className="flex items-center gap-3 px-6 py-6">
-        <Image src="/ubl-logo.png" alt="" width={36} height={36} className="size-9" />
+        <Image src="/ubl-one-icon.svg" alt="" width={36} height={36} className="size-9" />
         <div className="leading-tight">
-          <p className="text-base font-semibold">UBL Hub</p>
+          <p className="text-base font-semibold">UBL ONE</p>
           <p className="text-xs text-hub-muted">Alumni UBL</p>
         </div>
       </div>
@@ -103,8 +103,8 @@ export function TopBar() {
   return (
     <header className="sticky top-0 z-30 flex min-h-16 items-center justify-between gap-2 border-b border-hub-line bg-white/90 px-4 backdrop-blur lg:px-8">
       <div className="flex items-center gap-2.5">
-        <Image src="/ubl-logo.png" alt="" width={30} height={30} className="size-[30px]" />
-        <span className="hidden text-base font-semibold tracking-tight sm:inline">UBL Hub</span>
+        <Image src="/ubl-one-icon.svg" alt="" width={30} height={30} className="size-[30px]" />
+        <span className="hidden text-base font-semibold tracking-tight sm:inline">UBL ONE</span>
       </div>
       <div className="flex items-center gap-2"><GlobalSearch /><NotificationBell /><span className="lg:hidden"><LogoutButton /></span></div>
     </header>

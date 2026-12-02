@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { currentUser } from "@/features/auth";
 import { AdminTracer } from "@/features/admin";
 
-export const metadata = { title: "Respons Tracer | UBL Hub" };
+export const metadata = { title: "Respons Tracer | UBL ONE" };
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };

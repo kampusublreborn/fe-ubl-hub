@@ -1,6 +1,6 @@
 import { Shell } from "@/shared/components/layout/shell";
 import { InformasiBody } from "@/features/informasi";
-export const metadata = { title: "Informasi dari UBL | UBL Hub" };
+export const metadata = { title: "Informasi dari UBL | UBL ONE" };
 export default function Page() {
   return <Shell active="/informasi" fab={false}>
     <header className="rounded-3xl bg-hub-navy p-6 text-white sm:p-9">

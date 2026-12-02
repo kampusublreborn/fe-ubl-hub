@@ -54,12 +54,12 @@ export function GlobalSearch() {
 
   const rows = [...(page === 1 ? suggestions : []), ...(result?.key === key ? result.data : [])];
   return <>
-    <button type="button" onClick={show} aria-label="Cari di UBL Hub" className={`flex min-h-11 items-center gap-2 rounded-full border border-hub-line bg-hub-canvas px-3 text-sm text-hub-muted hover:bg-hub-navy/10 lg:w-80 ${focusRing}`}>
-      <Icon name="search" /><span className="hidden sm:inline">Cari di UBL Hub…</span>
+    <button type="button" onClick={show} aria-label="Cari di UBL ONE" className={`flex min-h-11 items-center gap-2 rounded-full border border-hub-line bg-hub-canvas px-3 text-sm text-hub-muted hover:bg-hub-navy/10 lg:w-80 ${focusRing}`}>
+      <Icon name="search" /><span className="hidden sm:inline">Cari di UBL ONE…</span>
     </button>
     <dialog ref={dialog} onClose={() => setOpen(false)} onClick={e => { if (e.target === e.currentTarget) close(); }} aria-labelledby="search-title" className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-2xl border border-hub-line bg-white p-0 text-hub-ink shadow-xl backdrop:bg-hub-navy/50">
       <div className="flex items-center justify-between gap-3 px-5 pt-4">
-        <h2 id="search-title" className="text-lg font-semibold">Cari di UBL Hub</h2>
+        <h2 id="search-title" className="text-lg font-semibold">Cari di UBL ONE</h2>
         <button type="button" onClick={close} aria-label="Tutup pencarian" className={`flex size-11 items-center justify-center rounded-full hover:bg-hub-canvas ${focusRing}`}><Icon name="x" /></button>
       </div>
       <div className="px-5 pb-4">
@@ -68,7 +68,7 @@ export function GlobalSearch() {
         <p id="search-help" className="mt-2 text-xs text-hub-muted">Ketik minimal 2 karakter. Hasil mengikuti akses akun kamu.</p>
       </div>
       <div className="max-h-[55dvh] overflow-y-auto overscroll-contain border-t border-hub-line px-3 pb-4">
-        <p role="status" className="px-2 py-3 text-sm text-hub-muted">{loading ? "Mencari…" : !valid ? "Jelajahi menu UBL Hub" : rows.length ? `${rows.length} hasil di halaman ini` : error ? "" : "Belum ada hasil. Coba kata yang lebih singkat atau berbeda."}</p>
+        <p role="status" className="px-2 py-3 text-sm text-hub-muted">{loading ? "Mencari…" : !valid ? "Jelajahi menu UBL ONE" : rows.length ? `${rows.length} hasil di halaman ini` : error ? "" : "Belum ada hasil. Coba kata yang lebih singkat atau berbeda."}</p>
         {error && <div role="alert" className="px-2 pb-3 text-sm"><p>{error}</p><button type="button" onClick={() => { setError(""); setRetry(n => n + 1); }} className={`mt-2 min-h-11 rounded-lg border border-hub-line px-4 ${focusRing}`}>Coba lagi</button></div>}
         <ul className="space-y-1">{rows.map(item => <li key={item.href}>
           <Link href={item.href} onClick={close} className={`block rounded-xl p-3 hover:bg-hub-canvas ${focusRing}`}>

@@ -59,7 +59,7 @@ export function NotificationInbox() {
         <button type="button" disabled={sibuk} onClick={() => void buka(n)}
           className={`group w-full border-l-4 p-4 text-left text-hub-ink transition-colors hover:bg-hub-canvas focus-visible:outline-offset-[-4px] disabled:cursor-wait motion-reduce:transition-none sm:p-5 ${!n.dibaca_at ? "border-l-hub-navy bg-hub-navy/5" : "border-l-transparent"} ${focusRing}`}>
           <span className="mb-2 flex flex-wrap items-center gap-2 text-xs font-medium text-hub-muted">
-            <span className="rounded-md border border-hub-line bg-white px-2 py-1">{n.tujuan.fitur === "tracer" ? "Tracer study" : n.tujuan.fitur === "logbook" ? "Logbook" : n.tujuan.fitur === "komunitas" ? "Komunitas" : "UBL Hub"}</span>
+            <span className="rounded-md border border-hub-line bg-white px-2 py-1">{n.tujuan.fitur === "tracer" ? "Tracer study" : n.tujuan.fitur === "logbook" ? "Logbook" : n.tujuan.fitur === "komunitas" ? "Komunitas" : "UBL ONE"}</span>
             {!n.dibaca_at && <span className="rounded-full bg-hub-navy px-2.5 py-1 text-white">Belum dibaca</span>}
           </span>
           <span className="block break-words text-base font-semibold leading-snug">{n.judul}</span>

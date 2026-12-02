@@ -58,7 +58,7 @@ export function FotoGaleri({ ids, judul, src = urlFoto, detail, ringkas = false 
       className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-black p-0 text-white backdrop:bg-black open:flex open:flex-col lg:overflow-hidden lg:open:flex-row">
       <div className="relative flex min-h-[65dvh] flex-1 items-center justify-center bg-black lg:h-full lg:min-w-0">
         <button type="button" autoFocus aria-label="Tutup foto" onClick={() => dialog.current?.close()} className={`${kontrol} absolute left-4 top-4 z-10`}><Icon name="x" /></button>
-        <span className="absolute left-20 top-7 text-sm font-semibold text-white/80">UBL Hub</span>
+        <span className="absolute left-20 top-7 text-sm font-semibold text-white/80">UBL ONE</span>
         <div className="flex h-[65dvh] w-full items-center justify-center px-2 py-20 lg:h-dvh lg:px-16" onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- ukuran asli dari API berotentikasi */}
           {aktif !== null && <img key={ids[index]} src={sumberFoto(ids[index])} alt={`Foto ${index + 1}: ${judul}`} className="max-h-full max-w-full object-contain" />}

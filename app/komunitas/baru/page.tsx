@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { GrupBaruPage } from "@/features/komunitas";
 
 export const metadata: Metadata = {
-  title: "Buat Grup | UBL Hub",
+  title: "Buat Grup | UBL ONE",
 };
 
 export default GrupBaruPage;

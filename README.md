@@ -13,7 +13,7 @@ Frontend hanya membutuhkan `HUB_API_URL` yang sudah dipakai fitur lain; kunci pu
 diambil dari API dan kunci privat tetap di backend.
 
 Jalankan melalui HTTPS atau localhost. Di halaman Notifikasi, klik **Aktifkan notifikasi**
-lalu berikan izin browser. Di iPhone/iPad 16.4+, tambahkan UBL Hub ke Layar Utama dan
+lalu berikan izin browser. Di iPhone/iPad 16.4+, tambahkan UBL ONE ke Layar Utama dan
 buka aplikasi dari sana terlebih dahulu. Izin diminta setelah klik, bukan otomatis.
 Logout dan login baru menghentikan subscription browser sebelumnya agar akun lain di
 perangkat bersama tidak menerima push milik pengguna lama. Setelah masuk kembali,

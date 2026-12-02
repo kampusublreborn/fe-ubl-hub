@@ -24,9 +24,9 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
       </a>
       <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-hub-line bg-white lg:flex">
         <Link href="/admin" className="flex items-center gap-3 p-6">
-          <Image src="/ubl-logo.png" alt="" width={36} height={36} />
+          <Image src="/ubl-one-icon.svg" alt="" width={36} height={36} />
           <div>
-            <p className="font-semibold">UBL Hub</p>
+            <p className="font-semibold">UBL ONE</p>
             <p className="text-xs text-hub-muted">Ruang Admin</p>
           </div>
         </Link>
@@ -51,7 +51,7 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
             href="/admin"
             className="text-xs font-semibold uppercase tracking-widest text-hub-muted"
           >
-            UBL Hub / Admin
+            UBL ONE / Admin
           </Link>
           <p className="mt-1 font-semibold">{displayName(user)}</p>
         </div>

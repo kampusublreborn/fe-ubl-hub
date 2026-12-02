@@ -3,7 +3,7 @@ import { LoginForm } from "@/features/auth";
 import { LeftArt, RightArt } from "@/shared/components/auth-art";
 
 export const metadata: Metadata = {
-  title: "Masuk | UBL Hub",
+  title: "Masuk | UBL ONE",
 };
 
 export default function LoginPage() {
